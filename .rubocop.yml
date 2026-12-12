@@ -1,26 +1,66 @@
+plugins:
+  - rubocop-performance
+  - rubocop-rspec
+
 AllCops:
-  TargetRubyVersion: 3.2
+  TargetRubyVersion: 3.3
+  NewCops: enable
   Exclude:
-    - 'Gemfile'
-    - 'bin/**/*'
+    - "vendor/**/*"
 
-Style/Documentation:
-  Enabled: true
-
-Metrics/MethodLength:
-  Enabled: false
-
-Metrics/ClassLength:
-  Enabled: false
-
-Metrics/CyclomaticComplexity:
-  Max: 10
-
-Metrics/AbcSize:
-  Enabled: false
+Style/StringLiterals:
+  EnforcedStyle: double_quotes
 
 Layout/LineLength:
   Max: 120
 
-Lint/UnreachableLoop:
+# Commands such as Broker#complete report whether they changed anything.
+Naming/PredicateMethod:
   Enabled: false
+
+Metrics/AbcSize:
+  Max: 27
+
+Metrics/ClassLength:
+  Max: 150
+
+Metrics/MethodLength:
+  Max: 20
+
+Metrics/BlockLength:
+  Exclude:
+    - "spec/**/*"
+
+Metrics/ParameterLists:
+  CountKeywordArgs: false
+
+RSpec/ExampleLength:
+  Max: 20
+
+RSpec/MultipleExpectations:
+  Max: 4
+
+# The process specs describe behaviour, not one class.
+RSpec/DescribeClass:
+  Exclude:
+    - "spec/integration/**/*"
+
+# The jobs of the specs and examples need no description.
+Style/Documentation:
+  Exclude:
+    - "benchmark/**/*"
+    - "examples/**/*"
+    - "spec/**/*"
+
+Style/OneClassPerFile:
+  Exclude:
+    - "benchmark/**/*"
+    - "examples/**/*"
+    - "lib/onelane/active_job.rb"
+
+Style/AccessorGrouping:
+  EnforcedStyle: separated
+
+RSpec/SpecFilePathFormat:
+  Exclude:
+    - "spec/onelane/active_job_spec.rb"

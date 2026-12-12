@@ -1,60 +1,8 @@
-# Ruby
-*.gem
-*.rbc
-/.config
+/.bundle/
 /coverage/
-/InstalledFiles
 /pkg/
-/spec/reports/
-/spec/tmp/
 /tmp/
-/test/tmp/
-/test/version_tmp/
-*.bundle
-*.so
-*.o
-*.a
-mkmf.log
-.ruby-version
-.ruby-gemset
-
-# IDE
+/Gemfile.lock
+.DS_Store
 .idea/
 .vscode/
-*.swp
-*.swapon
-*~
-.DS_Store
-*.iml
-.project
-.classpath
-
-# Logs
-*.log
-log/
-
-# Environment variables
-.env
-.env.local
-.env.*.local
-
-# Redis
-dump.rdb
-
-# Docker
-.docker
-docker-compose.override.yml
-
-# Temporary files
-*.pid
-worker.pid
-api.pid
-
-# Project specific
-/tmp/
-/vendor/
-Gemfile.lock
-
-# OS
-.DS_Store
-Thumbs.db
