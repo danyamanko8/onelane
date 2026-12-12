@@ -1,0 +1,30 @@
+<div class="heading">
+  <h1><%= h(job.name) %></h1>
+  <span class="status <%= job.status %>"><%= job.status %></span>
+  <%- if job.status == "dead" -%>
+  <form method="post" action="<%= job_path(job) %>/retry"><button>Retry</button></form>
+  <%- end -%>
+</div>
+
+<%- if job.error -%>
+<pre class="error"><%= h(job.error) %></pre>
+<%- end -%>
+
+<dl class="details">
+  <dt>ID</dt><dd><code><%= h(job.id) %></code></dd>
+  <dt>Queue</dt><dd><%= h(job.queue) %></dd>
+  <dt>Lanes</dt><dd><%= lanes(job.lanes) %></dd>
+  <dt>Attempt</dt><dd><%= job.attempts %> of <%= job.max_attempts %></dd>
+  <%- if job.worker -%>
+  <dt>Worker</dt><dd><code><%= h(job.worker) %></code></dd>
+  <%- end -%>
+  <dt>Created</dt><dd><%= timestamp(job.created_at) %></dd>
+  <%- if job.run_at -%>
+  <dt>Starts</dt><dd><%= timestamp(job.run_at) %></dd>
+  <%- end -%>
+  <dt>Started</dt><dd><%= timestamp(job.started_at) %></dd>
+  <dt>Finished</dt><dd><%= timestamp(job.finished_at) %></dd>
+</dl>
+
+<h2>Arguments</h2>
+<pre><%= h(JSON.pretty_generate(job.args)) %></pre>

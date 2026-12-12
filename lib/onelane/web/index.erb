@@ -1,0 +1,65 @@
+<h1>Overview</h1>
+
+<nav class="tiles" aria-label="Jobs by status">
+  <%- Onelane::Broker::STATUSES.each do |name| -%>
+  <a class="tile <%= name %>" href="<%= path("/?status=#{name}") %>"<%= ' aria-current="page"' if name == status %>>
+    <span class="label"><%= name.capitalize %></span>
+    <span class="value"><%= stats.fetch(name) %></span>
+  </a>
+  <%- end -%>
+</nav>
+
+<dl class="facts">
+  <div><dt>Completed</dt><dd><%= stats.fetch("completed") %></dd></div>
+  <div><dt>Failed attempts</dt><dd><%= stats.fetch("failed") %></dd></div>
+  <div><dt>Expired</dt><dd><%= stats.fetch("expired") %></dd></div>
+  <div><dt>Busy lanes</dt><dd><%= lanes(busy_lanes) %></dd></div>
+</dl>
+
+<%- if queues.any? -%>
+<h2>Queues</h2>
+<div class="scroll">
+  <table>
+    <thead><tr><th>Queue</th><th>Ready to start</th><th>First one has waited</th></tr></thead>
+    <tbody>
+      <%- queues.each do |name, queue| -%>
+      <tr>
+        <td><%= h(name) %></td>
+        <td class="number"><%= queue.fetch("ready") %></td>
+        <td class="number"><%= queue.fetch("ready").zero? ? "–" : duration(queue.fetch("wait")) %></td>
+      </tr>
+      <%- end -%>
+    </tbody>
+  </table>
+</div>
+<%- end -%>
+
+<h2><%= status.capitalize %></h2>
+<%- if jobs.empty? -%>
+<p class="empty">No <%= status %> jobs.</p>
+<%- else -%>
+<div class="scroll">
+  <table>
+    <thead><tr><th>Job</th><th>Queue</th><th>Lanes</th><th>Attempt</th><th>When</th></tr></thead>
+    <tbody>
+      <%- jobs.each do |job| -%>
+      <tr>
+        <td>
+          <a href="<%= job_path(job) %>"><%= h(job.name) %></a>
+          <%- if job.error -%>
+          <span class="error"><%= h(job.error[0, 90]) %></span>
+          <%- end -%>
+        </td>
+        <td><%= h(job.queue) %></td>
+        <td><%= lanes(job.lanes) %></td>
+        <td class="number"><%= job.attempts %> / <%= job.max_attempts %></td>
+        <td><%= h(moment(job)) %></td>
+      </tr>
+      <%- end -%>
+    </tbody>
+  </table>
+</div>
+<%- if stats.fetch(status) > jobs.size -%>
+<p class="empty">The first <%= jobs.size %> are shown.</p>
+<%- end -%>
+<%- end -%>
